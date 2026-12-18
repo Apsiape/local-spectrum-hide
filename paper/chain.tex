@@ -1,0 +1,76 @@
+\section{Twelve occupied sites and a hidden weight}\label{sec:chain}
+
+The preceding chains use a site-dependent table. We now impose translation invariance. At product equilibrium choose a single-site orthonormal basis starting with the constant. A product label occupies a site if its factor there is nonconstant. Let $N$ count these sites. Occupation describes the observable in equilibrium $L^2$, whereas each physical sample has a spin everywhere.
+
+\begin{mainthm}[A fixed reversible chain]\label{thm:chain}
+There is a translation-invariant nearest-neighbour process on $\Z$ with a finite alphabet, rational rates and uniform product equilibrium. Its negative generator satisfies $H\ge N$. A centered one-site sign $f$ has computable finite-time correlation
+\[
+ C(t)=e^{-124t}(A+o(1)),\qquad 2/11\le A\le1,\qquad \deg_T A=\mathbf 0'.
+\]
+In the character basis of Appendix~\ref{app:rules}, every product label in its reducing coordinate components occupies at most twelve sites. The fraction of squared norm of $e^{-tH}f$ on patterns extending outside $[-r,r]$ is at most $(44/3)2^{-r}$ for every integer $r\ge0$ and every $t\ge0$.
+\end{mainthm}
+
+The rate itself has a simple error bar. By \eqref{eq:log}, $0\le-t^{-1}\log C(t)-124\le t^{-1}\log(11/2)$. To understand why its coefficient has no computable accuracy schedule, consider a path that goes out to a computation's last step and then retraces a second copy of the computation. Returning undoes all the attenuation. An endpoint near the origin can acquire appreciable mass through a path of arbitrarily small intermediate amplitudes.
+
+\subsection{The normalization records connectivity}
+
+On orthonormal labels, write $u\to v$ with ratio $g$ for the positive symmetric edge term
+\begin{equation}\label{eq:link}
+ (|v\rangle-g|u\rangle)(\langle v|-g\langle u|).
+\end{equation}
+A null vector satisfies $w_v=g w_u$. Start at a root $o$ on a ray and mark $S(e)$ at distance $d_e=2e(e+2)$, $e\ge0$. Ray steps have ratio $1/2$. At $S(e)$ attach by a unit ratio the start $F_0(e)$ of a deterministic computation accepting a c.e.\ set $W$. Its elementary steps have ratio $1/2$. Make a disjoint copy $M_j(e)$ with identical forward ratios. The sole link between copies, of unit ratio, joins their halt states when the machine halts at step $\ell_e$. The second copy has no attachment to the ray.
+\[
+\begin{array}{ccccccc}
+ S(e)&\!-\!& F_0(e)&\!-\!&\cdots&\!-\!&F_{\ell_e}(e)\\
+ &&&&&&\big\vert\\[-2pt]
+ &&M_0(e)&\!-\!&\cdots&\!-\!&M_{\ell_e}(e)
+\end{array}
+\qquad\text{for }e\in W .
+\]
+For $e\notin W$ only the infinite forward path lies in the root component.
+Appendix~\ref{app:rules} implements exactly these paths and excludes additional incident edges.
+
+Let $L$ sum the edge terms there. It is bounded since degree is at most three and stored ratios belong to $\{1/2,1,2\}$, allowing reverse descriptions. Storing $u\to v$ in reverse, as $v\to u$ with ratio $1/g$, keeps the null ratio and multiplies the coefficient of the square \eqref{eq:link} by $1/g^2$. The solution $w_o=1$ equals $2^{-i}$ at ray distance $i$ and $2^{-d_e-j}$ on either attached copy at index $j$. Thus
+\begin{equation}\label{eq:Z}
+ Z=\norm w^2=\frac43+\sum_{e\ge0}4^{-d_e}
+ \begin{cases}
+ 4/3,& e\notin W,\\
+ 2\sum_{j=0}^{\ell_e}4^{-j},& e\in W
+ \end{cases}
+ \ \le\ \frac{44}{9}.
+\end{equation}
+All null vectors obey every edge relation by positivity, so the kernel on this component is one-dimensional. Its projection at $o$ has mass $1/Z$.
+
+The set $W$ computes $Z$ by simulating positive cases and bounding the tail by $(8/3)\sum_{e\ge m}4^{-e}$. Conversely, enumerate the connected vertices in order of graph distance with their exact squared amplitudes. With $Z$ available, wait until the remaining mass is strictly below $4^{-d_e}$. If $M_0(e)$ has not appeared, it cannot belong to the component, since that vertex alone would contribute $4^{-d_e}$. This decides $W$.
+
+\subsection{The spin signal and its spatial tail}
+
+Take the complete halting set for the interpreter in Appendix~\ref{app:rules}. The implementation there gives, for a positive rational $\rho$,
+\begin{equation}\label{eq:bit}
+ C(t)=\tfrac89 e^{-124t}\ip o{e^{-\rho tL}o}+\tfrac19 e^{-130t},
+ \qquad A=\frac{8}{9Z}.
+\end{equation}
+A finite power at $o$ uses only an effectively generated finite graph ball. A row sum bound of 18 on absolute entries gives a computable exponential remainder. This establishes the numerical and degree assertions, including the positive lower bound. Replacing the interpreter by a recognizer for any c.e.\ set gives the corresponding degree by the same construction.
+
+The ray vertex at distance $i$ has spatial radius at most $i$. Both copies start with the input marker at $e$ and all other registers at home, so at index $j$ their radius is at most $e+j\le d_e+j$. For the projection $P_{>r}$ onto patterns leaving the box,
+\[
+ \norm{P_{>r}w}^2\le\sum_{i>r}(2i+3)4^{-i}\le3\,2^{-r}.
+\]
+The off-diagonal entries of $L$ are nonpositive. Shifting $-L$ by a large scalar and using the exponential series proves order preservation. Since $0\le |o\rangle\le w$ entrywise, $0\le e^{-\rho tL}|o\rangle\le w$. The last term of \eqref{eq:bit} comes from a label staying at home. The squared norm of $e^{124t}e^{-tH}f$ is at least $A$ by projection onto the line. Dividing the exterior bound by this lower bound proves Theorem~\ref{thm:chain}, subject to the implementation.
+
+The spatial estimate leaves unresolved which labels \emph{inside} a box belong to the component. An effective tail bound in graph distance would compute $Z$ by summing a finite ball. In particular the tail of Proposition~\ref{prop:space} cannot have a computable bound.
+
+\begin{prop}[Bounded diameter]\label{prop:diam}
+On $\Z^d$ take a finite-dimensional space at each site with a fixed computable orthonormal basis containing the vacuum. Let $H$ be a translation-invariant self-adjoint operator given by translates of finitely many computable finite-range terms annihilating the local vacuum on both sides. Suppose a computable centered finite-support probe belongs to a reducing coordinate sector and a single finite bound holds for the diameters of all its basis patterns. Its spectral weight at each computable energy is individually computable.
+\end{prop}
+\begin{proof}
+Close the sector under translations. Since each site has finitely many basis labels and all diameters are bounded, there are finitely many nonempty shapes up to translation, a finite list allowed as advice. Every move displaces a shape by a bounded amount because the local input and output are nonempty. Fourier transform in the translation variable gives a finite Hermitian trigonometric matrix $B(p)$ and probe polynomial $v(p)$ on a torus with normalized Haar measure. For the specified energy $x$ put $T=B-xI$. If $T=0$ identically, the nullity $b$ is the full size. Otherwise take a minor of largest size among those not identically zero. It vanishes only on a null set by one-variable root counting and induction. Thus the nullity is almost everywhere a fixed integer $b$, also allowed as advice.
+
+The matrices $D_j=(I+jT^2)^{-1}$ decrease to the null projector $P$. For a computable bound $M$ on $\norm{v(p)}^2$,
+\[
+ 0\le\int v^*(D_j-P)v\le M\left(\int\tr D_j-b\right)\longrightarrow0 .
+\]
+Finite-$j$ integrals are computable by quadrature since the inverse norm is at most one and differentiation bounds the mesh error. The right-hand side gives a terminating search for the weight $\int v^*Pv$.
+\end{proof}
+
+Finite local dimension cannot be dropped. Take local space $\mathbb C\Omega\oplus\ell^2(\N_0)$ with vacuum $\Omega$ and the same on-site term $0\oplus J$ at every site, with $J$ from Proposition~\ref{prop:fixed} for a noncomputable right-c.e.\ $a$. A single excitation $e_0$ at the origin has a reducing coordinate sector of diameter zero and weight $a$ at 4.

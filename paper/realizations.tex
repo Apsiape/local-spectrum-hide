@@ -1,0 +1,74 @@
+\section{Putting the three numbers in a local chain}\label{sec:real}
+
+We first realize a measure, then implement its Jacobi matrix in two ways. The reversible experiment reads $C$ and the closed experiment reads the return probability.
+
+\subsection{Independent choices subject to the law}
+
+Take right-c.e.\ $R\in[4,5]$ and $A\in[0,1)$ with $R$ computable if $A>0$. Take a c.e.\ set $W$ computing $A$. Fix rational $c$ with $A<c<1$. Divide unit mass into portions $c,(1-c)/2,(1-c)/2$.
+
+\paragraph{Leading mass.}
+For $A>0$ let $a_0=c$ and take rational $a_s\downarrow A$. Leave $A$ at $R$ and distribute $a_{s-1}-a_s$ uniformly on $[R,R+2^{-s}]$ for each $s\ge1$. At stage $s$ one may leave $a_s$ at $R$ provisionally. Future moves change any continuous integral by at most its modulus at $2^{-s}$ times $c$. If $A=0$, put this portion uniformly on $[5,6]$.
+
+\paragraph{Edge.}
+Use the second portion for uniform distributions on $[r_s,6]$ in relative proportions $2^{-s}$, $s\ge1$, for rational $r_s\downarrow R$ in $[4,5]$. The geometric tail gives effective integrals. This portion alone supplies full support $[R,6]$ without atoms.
+
+\paragraph{Remaining lines.}
+Reserve $c_e=(1-c)2^{-e-2}$ at $x_e=5+1/4+\sqrt{2}\,2^{-e-4}$ for $e\ge0$. If $e$ enters $W$ at stage $s\ge1$, spread that mass uniformly over $[x_e,x_e+2^{-s}]$. The unexamined tail in $e$ is geometric and the modulus controls all moves after any stage. Thus the moments are uniformly computable. Only surviving lines contribute to
+\begin{equation}\label{eq:encode}
+ Q=A^2+\sum_{e\notin W}c_e^2 .
+\end{equation}
+The oracle $W$ computes this sum. Conversely both terms are right-c.e., so the sum supplies lower bounds on either by subtraction of upper bounds on the other. Subtract $A^2$ and the earlier recovered terms from $Q$. The residual is at most $c_e^2/3$ if $e\in W$, and at least $c_e^2$ otherwise, since $\sum_{j>e}c_j^2=c_e^2/3$. Compare strictly with $2c_e^2/3$. Successive comparisons recover $W$.
+
+Any c.e.\ degree can be given to a right-c.e.\ number in either prescribed interval by subtracting a small rational multiple of $\sum_{e\in V}4^{-e-1}$ from a rational interior point, for $V$ of that degree. When $\mathbf r\ne\mathbf 0$ choose $A=0$. In particular for $R=4$, $A=0$ and $W$ complete, all lines have rational weights. Even every rational-endpoint band mass is uniformly computable, by squeezing between open and closed bands since all atom positions are irrational. Yet $Q$ computes halting.
+
+\subsection{Two local readings of the same matrix}
+
+For this construction $4\le d_i\le6$ and $b_i\le1$ since $\norm{J-5I}\le1$. The following implementations also work for bounded $d_i\ge4$, $0<b_i\le1$. Put $b_{-1}=0$.
+
+\paragraph{One classical spin.}
+Swap neighbouring signs at rates $b_i$ and independently flip site $i$ at rate $(d_i-b_i-b_{i-1})/2$. Both operations are reversible for fair product equilibrium. Tracing a sign backwards through swaps and flips constructs its history with bounded jump rate. On the orthonormal single signs, minus the generator sends the $i$th to $d_i\sigma_i-b_{i-1}\sigma_{i-1}-b_i\sigma_{i+1}$. Thus reading $\sigma_0$ twice gives $C(t)$.
+
+\paragraph{One quantum excitation.}
+With occupation projection $n_i$ use on-site term $d_i n_i$ and bond term
+$-b_i(|10\rangle\langle01|+|01\rangle\langle10|)$.
+Each bond term is at least $-b_i(n_i+n_{i+1})$, so the empty state is a ground state. Each finite-particle sector is bounded in norm by a constant times its particle number and their direct sum is self-adjoint. In the one-particle sector the matrix is $J$. A particle prepared at zero returns there with probability $|D(t)|^2$. All finite readings follow from powers on finite intervals and the exponential series with its norm remainder. This completes Theorem~\ref{thm:joint}.
+
+\subsection{Four diagonal values suffice for either obstruction}
+
+The general realization uses computable real couplings. Two explicit examples show how the two searches can fail even with hopping $b_i=1$ and finitely many rational rates.
+
+\begin{prop}[Distant wells]\label{prop:wells}
+A computable diagonal over $\{4,10,11,14\}$ realizes any c.e.\ degree for $R$, with $A=0$.
+\end{prop}
+\begin{proof}
+Index a c.e.\ set $W$ of the given degree by positive integers. For comparison form a two-sided well with centre 4 and entries $d_j^*=11-\1_{\{j\in W\}}$ on each arm at distances $j\ge1$. Its bottom $E$ satisfies
+\[
+ F_j(x)=\frac{1}{d_j^*-x-F_{j+1}(x)},\qquad E+2F_1(E)=4 .
+\]
+Here $F_j$ is the first diagonal resolvent entry on the arm starting at $j$, for $2\le x\le4$. The arm is bounded below by 8. Completing the square gives the recurrence and leaves centre coefficient $4-x-2F_1(x)$, strictly decreasing through zero since resolvent entries increase. At the zero the minimizing arms exist by bounded inversion. The recursions preserve $[0,1/4]$ with derivative in the tail variable below $1/25$. Thus $W$ computes the resolvents and strict sign brackets for $E$. Given $E$, start with $F_1(E)=(4-E)/2$ and round $E+1/F_j(E)=d_j^*-F_{j+1}(E)$ to the nearest integer. Each digit and the next resolvent follow.
+
+On the actual half-line concatenate finite wells of arm length $s=1,2,\ldots$ using only entries enumerated by stage $s$, with one pad of value 14 on each end of every well. Cut bonds between consecutive wells using $-2\operatorname{Re}(\bar u v)\ge-|u|^2-|v|^2$. Each reduced block dominates the corresponding compression of the comparison well, even at the pads. Its bottom strictly exceeds $E$ since a finitely supported minimizer extended by zero would violate the recurrence at the first outside site. Summing the strict defects excludes an eigenvector at $E$. Every fixed central segment eventually occurs, so finite trials give infimum $E$. Cyclicity gives the assertion.
+\end{proof}
+
+\begin{prop}[Fixed support]\label{prop:fixed}
+Every right-c.e.\ $a\in(0,3/4)$ occurs as $A$ with support $[4,9]$, diagonal alphabet $\{9/2,5,13/2,8\}$ and an effective complete list of the words at each length.
+\end{prop}
+\begin{proof}
+Walk in steps $\pm1$ from height $h_0=0$, starting upwards. Set $w_i=2^{-h_i}$, $g_i=w_{i+1}/w_i$, $d_0=4+g_0$ and $d_i=4+g_i+1/g_{i-1}$ thereafter. Then
+\[
+ \ip v{(J-4I)v}=\sum_{i\ge0}|\sqrt{g_i}v_i-v_{i+1}/\sqrt{g_i}|^2 .
+\]
+Conjugating $9I-J$ by alternating signs gives the same form with reciprocal ratios plus $5|v_0|^2/2$, since $g_i+1/g_i=5/2$. Thus $4I\le J\le9I$ and the root-normalized solution at 4 is $w$.
+
+Climb steadily except at heights $T_s=(s+t_0)^2$, $s\ge1$. There insert $s+k_s$ up-down pairs before continuing. Each adds $\Delta_s=(5/4)4^{-T_s}$ to the squared norm. Choose an integer $t_0\ge0$ with
+\[
+ Z_0=4/3+\sum_{s\ge1}s\Delta_s<1/a.
+\]
+Geometric domination makes $Z_0$ computable, and $1/a$ is left-c.e., so a search dovetailing strict comparisons over all $t_0$ terminates. Take nonnegative rational $D_s\uparrow1/a-Z_0$ and set
+\[
+ k_s=\left\lfloor\frac{D_s-\sum_{j<s}k_j\Delta_j}{\Delta_s}\right\rfloor .
+\]
+The unspent amount lies in $[0,\Delta_s)$, giving $\norm w^2=1/a$ and the desired mass by \eqref{eq:norm}. Each position is fixed in finite time.
+
+Long straight runs give diagonal $5/2$ for $J-4I$, hence plane-wave energies $5/2-2\cos\theta$. Long alternating runs give diagonals 4 and 1, with two-site determinant equation $(4-x)(1-x)=2+2\cos\theta$. The resulting bands $[1/2,9/2]$ and $[0,1]\cup[4,5]$ cover $[0,5]$. Cutting the waves to whole cells and normalizing leaves residual norm of order the inverse square root of the length, proving inclusion in the spectrum. Finally a length-$L$ word away from the root uses $L+1$ steps. Once both $2s$ and $T_{s+1}-T_s$ exceed $L+1$, it sees at most one interface. Generate two further full stages to see both interfaces and all interior phases.
+\end{proof}

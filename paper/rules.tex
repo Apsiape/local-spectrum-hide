@@ -1,0 +1,106 @@
+\section{Local rules for Theorem~\ref{thm:chain}}\label{app:rules}
+
+\subsection{Ten counters with unique predecessors}
+
+A fixed interpreter needs eight counters before history is added. To specify its input, read $e$ from the low binary end, padded with zeros. Each run of ones terminated by zero is an instruction. Instructions are indexed from zero. An empty run halts. A positive length has form $1+6j+2i+b$ with $0\le i<3$ and $0\le b<2$. For $b=0$ increment register $i$ and jump to $j$. For $b=1$ decrement and jump to $j$ if positive, falling through on zero.
+
+The resulting halting set on blank registers is complete. Two stacks encode the two halves of a tape, with current symbol in finite control. Store a stack as nonzero digits in a fixed base, top digit least significant. Push by multiplying and adding a digit, pop by division with remainder, reading a blank on empty. One scratch register suffices by transferring units in groups and transferring back. Increment followed by its successful decrement gives an unconditional jump, so a zero exit can be routed by placing that pair after the test. Addresses can be assigned after these finite expansions. Compiling an input into the tape machine gives the reduction from ordinary halting.
+
+Use counters $X,R_0,R_1,R_2,P,U,B,D$ for the input, three registers, program counter, work, scratch and saved address. Initially $X=e$ and the rest vanish. Copy $X$ to $U$, restoring $X$ via $B$. Skip $P$ fields while moving the count from $P$ into $D$. Pop each bit by consuming pairs of units of $U$ into $B$ and restoring the quotient, retaining parity in finite control. Count the selected run in the now empty $P$, then clear $U$. On a positive length remove one unit and count groups of six into $U$ with residue in the control. Perform the indicated operation. For a jump move $U$ into $P$ and clear $D$. On fall-through clear $U$ and set $P=D+1$, emptying $D$. An empty run leads to a stop label. Use a separate start label without predecessor. All fetch operations terminate, including in the zero padding.
+
+Split commands into identities, zero and positive guards, increments and partial decrements. Each is injective on its domain. Give each arrival at a common target a private intermediate label, called a port. Add two initially zero counters $h,t$. Number the $m$ incoming ports $0,\ldots,m-1$. To merge them replace $h$ by $mh+i$ at port $i$, restoring $t=0$. For one arrival use identity. For several, the following \emph{decoding} commands specify the merge by reversal.
+\begin{enumerate}
+\item From the target test $t=0$ and enter $c_0$. At $c_i$ with $h>0$ decrement $h$ and go to $c_{i+1}$, except that on wrap a private state increments $t$ and enters $c_0$.
+\item At $c_i$ with $h=0$ enter $p_i$. At $p_i$ with $t>0$ decrement $t$, then increment $h$ via a private state and return to $p_i$. At $t=0$ exit by that test to port $i$.
+\end{enumerate}
+The two arrivals at $c_0$ have respectively $t=0$ and $t>0$. Those at $p_i$ have $h=0$ and $h>0$. All other internal arrivals are unique and outgoing guards are disjoint. The first loop divides into groups, the second restores the quotient. Decoding $mh+i$ reaches history $h$ at port $i$, so encoding terminates too. This gives unique predecessors along every reached computation. Two input paths cannot meet or repeat, since tracing back would identify their starts or enter a start with a predecessor.
+
+\subsection{Nearest-neighbour paths}
+
+Use one head, one anchor and ten marker tracks, one per counter. A marker's position relative to the anchor is its counter value. Markers can coincide. Every ordinary control state has the head at the anchor. All rules are translated along the line. The origin is chosen by the probe.
+
+A local edge inspects the two head registers and one marker track on a bond, with one head before and after. A stationary relabelling uses the bond to the right. A guard tests presence or absence of its marker at home, and an identity checks the anchor. Include each possibility for untested bits of the chosen track, preserving them. The following private states implement an increment at value $n$.
+\begin{enumerate}
+\item At the anchor enter a search state. Where the counter marker is absent, relabel to a half-step state without moving. Move that state one site right back into search provided the arrival site has no anchor.
+\item At the counter marker move head and marker together one place right into a second search state, requiring the marker absent at arrival.
+\item Traverse a second copy of the search in reverse, now on value $n+1$, ending in a private check state at home. Test that the counter marker is absent there and enter the destination.
+\end{enumerate}
+Each step uses just one track, with the half-step separating the counter test from the anchor test. A search at home has only the entry predecessor, and away from home only the preceding move. At the marker the outward half-step is disabled. On the return the inverse joint move requires the marker at the head, and the anchor ends the inward walk. The final positive test excludes an inverse increment from zero. A partial decrement reverses the whole path with endpoints exchanged. Thus even rules defined on arbitrary surrounding labels introduce no extra neighbours of reached states.
+
+The increment takes $(1+2n)+1+(1+2(n+1))+1=4n+6$ steps. Figure~\ref{fig:scans} shows how the two shortest scans use these steps.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.74cm,y=.77cm,font=\small]
+\foreach \n/\last/\shift in {0/6/0,1/10/6.45}{
+ \begin{scope}[xshift=\shift cm]
+ \pgfmathtruncatemacro{\topsite}{\n+1}
+ \pgfmathtruncatemacro{\jump}{2*\n+2}
+ \node[font=\small\bfseries] at (.5*\last,2.72) {Increment from $n=\n$};
+ \foreach \s in {0,...,\topsite}{
+   \draw[black!20] (-.2,\s)--(\last+.2,\s);
+   \node[left] at (-.27,\s) {$\s$};
+ }
+ \foreach \j in {0,...,\last}{
+   \node[below] at (\j,-.19) {$\j$};
+   \pgfmathtruncatemacro{\marker}{\n+(\j>=\jump)}
+   \draw[clay,line width=.85pt] (\j,\marker) ++(-4pt,-4pt) rectangle ++(8pt,8pt);
+ }
+ \ifnum\n=0
+   \draw[lake,line width=1pt] (0,0)--(1,0)--(2,1)--(3,0)--(6,0);
+   \foreach \j/\h in {0/0,1/0,2/1,3/0,4/0,5/0,6/0}
+     \fill[lake] (\j,\h) circle (2.1pt);
+ \else
+   \draw[lake,line width=1pt] (0,0)--(2,0)--(4,2)--(5,1)--(6,1)--(7,0)--(10,0);
+   \foreach \j/\h in {0/0,1/0,2/0,3/1,4/2,5/1,6/1,7/0,8/0,9/0,10/0}
+     \fill[lake] (\j,\h) circle (2.1pt);
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{Read each scan from left to right by step number. Height gives the site, with the anchor at zero. The head (dots) carries the marker (squares) one site right at step 2 or 4, then returns alone. A horizontal step changes the control state in place.}\label{fig:scans}
+\end{figure}
+
+Increment $X$ from control $S$ back to $S$ along the ray. Summing gives $d_e=2e(e+2)$. Use separate labels for the two copies of the interpreter. At home link $S$ to the forward start and link the two stop labels, checking the anchor in both cases. These links have ratio one, all forward computation and ray steps ratio $1/2$. When a path is stored backwards use ratio 2, changing only the positive scale of its square. These rules give precisely the graph of Section~\ref{sec:chain}.
+
+\subsection{From symmetric edges to stochastic updates}
+
+There are $K=11$ marker tracks including the anchor. Choose a finite $b$ large enough for all head labels to be binary words of length $b$, with $S$ the zero word. At each site take the uniform law on
+\[
+ \bigl(\Z/6\Z\times(\Z/2\Z)^b\bigr)\times(\Z/6\Z)^K .
+\]
+For $\zeta=e^{2\pi i/6}$ use the orthonormal character basis. A head of label $q$ has character $\zeta^h(-1)^{q\cdot a}$ on phase $h$ and bits $a$. An active marker has character $\zeta^x$ on its phase $x$. Absence means the constant character. All these registers are physical variables.
+
+For each bond and marker track form a block $\mathcal B$ of its two phases and the two head registers. In the character basis let $L_{\mathcal B}$ sum \eqref{eq:link} over its local rule pairs, together with their complex conjugates. Let $E$ count the listed pairs over all track types before conjugation, $\rho=1/(36E)$, and $J_0$ project onto block constants. At rate one apply the kernel $J_0-\rho L_{\mathcal B}$. For block size $D$ its entries, writing $\psi=\chi_v-g\chi_u$ for a listed pair, are
+\[
+ D^{-1}\left(1-\rho\sum_{\rm pairs}2\operatorname{Re}
+             \bigl[\psi(x)\overline{\psi(y)}\bigr]\right).
+\]
+Each summand has magnitude at most $2(1+g)^2\le18$. Entries lie between $1/(2D)$ and $3/(2D)$ and are rational since twice the real part of any sixth root is integral. Every $\psi$ is centered. The rows sum to one and the kernel is symmetric.
+
+On every block shift its four phases together by $+1$ or $-1$ at rate one per direction. Independently refresh each individual register at rate one, including all head bits in a head refresh. Shift each individual phase by $+1$ or $-1$ at rate two per direction. The opposite shifts have equal rates, giving reversibility for product equilibrium.
+
+Bounded rates and range give an effective infinite process. For any finite target, the expected number of ordered paths of $n$ intersecting clocks backwards in time $t$ is at most $C(ct)^n/n!$ by summing rate products over the choices. Leaving a large box requires a correspondingly long path. Thus finite-window semigroups converge on cylinders, and detailed balance passes to the limit. In any sufficiently large window the negative generator dominates any fixed finite sum $B_0$ of register refresh projectors, since each remaining symmetric update contributes a nonnegative form. To pass the bound to the limit use
+\[
+ I-(I+sH_\Lambda)^{-1}\ge I-(I+sB_0)^{-1},\qquad s>0.
+\]
+Resolvents converge in matrix elements by integrating the semigroups at times $st$ against $e^{-t}dt$. Divide by $s$ and take $s\downarrow0$ by spectral calculus. Exhausting the registers yields $H\ge\sum_{\rm registers}(I-J_{\rm register})\ge N$ as forms.
+
+\paragraph{Cost at coincident markers.}
+In the forward character sector there is exactly one head and one active marker on each track globally. A block meets $n=0,1,2$ active registers. Apart from $\rho L_{\mathcal B}$ its cost is
+\[
+ \1_{\{n>0\}}+2-2\cos(n\pi/3)=2n .
+\]
+The head belongs to $2K$ blocks and the markers contribute $2K$ further incidences. Individual clocks cost $1+2=3$ per register. Thus the restriction is
+\[
+ H_+=\bigl(8K+3(K+1)\bigr)I+\rho L=124I+\rho L .
+\]
+Only a block containing a head can effect a transfer. Other tracks pass through unchanged. The conjugate sector is orthogonal and identical. On finite combinations the restriction is a bounded matrix, so closedness extends it to the closed component and self-adjointness gives reduction.
+
+\paragraph{Readout.}
+Let $s$ sum all phases at the origin modulo six. The balanced sign
+\[
+ f=\operatorname{sign}\cos(\pi s/3)
+   =\tfrac23\zeta^s+\tfrac23\zeta^{-s}-\tfrac13\zeta^{3s}
+\]
+can be made the first physical bit by a permutation of the alphabet. The first two characters are the two roots. The third triggers no transfer. Each of its $2K$ nonempty blocks has total frequency zero and costs one. Its individual clocks cost nine per register, giving $2K+9(K+1)=130$. Orthogonality proves \eqref{eq:bit}. Every reached label has at most $K+1=12$ occupied sites, including when the head moves away from all markers.

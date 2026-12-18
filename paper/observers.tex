@@ -1,0 +1,64 @@
+\section{What can an observer establish?}\label{sec:observer}
+
+An observer is one finite program with growing memory, time and travel allowed. Each step uses finite resources and reports are finite classical strings. The program may randomize, keep quantum memory and choose local operations adaptively. For now suppose the world is specified by a public index in a list, possibly a singleton. Every finite computation tree has effectively given finite branching and uniformly computable history probabilities from that index. Probabilities include private randomness. This hypothesis holds for computable finite circuits with computable input marginals and for bounded local clocks with computable rates, computable initial marginals and effective finite-outcome observation protocols, using the effective path estimate in Appendix~\ref{app:rules}.
+
+To \emph{measure} a bounded scalar, rescaled to $[0,1]$, on rational input $\epsilon,\alpha>0$ the observer must stop almost surely with a rational report and be within $\epsilon$ with probability at least $1-\alpha$. Effective names for which strict membership in a rational interval is semidecidable would serve equally. Each request starts afresh. To \emph{learn} it, a rational display must converge to it almost surely during one continuing run, keeping the previous display during computation. A \emph{forecast} is scored by its error at a given date. Dates index requests without a time budget. The forecaster need never recognize a success.
+
+\begin{mainthm}[Specified worlds]\label{thm:measure}
+Measurement is equivalent to computability, even if one only requires success with probability strictly above half at each precision, counting silence as failure. Learning is equivalent to limit computability, meaning a pointwise limit of uniformly computable rational guesses. Convergence in probability gives the same class. These equivalences are uniform in the supplied index.
+\end{mainthm}
+
+\begin{proof}
+For rational $u>0$, dovetail rational open intervals of length $3u$ and finite sums of lower bounds for disjoint terminal histories reporting in them. Stop as soon as one such sum exceeds $1/2$ of the original probability space, counting silence as failure. Such an interval exists because all successful values fit into one. It must intersect the successful values since both events have probability greater than $1/2$. Its midpoint errs by at most $5u/2$. Taking smaller $u$ computes enclosures, regardless of the stopping-time tail.
+
+Clip the display $Y_n$ after $n$ steps to $[0,1]$. Its expectation is uniformly computable by the finite-law hypothesis. For target $x$,
+$\E|Y_n-x|\le\delta+\Pr(|Y_n-x|>\delta)$.
+Hence rational approximations to the expectations with errors tending to zero converge to $x$. Conversely the observer can compute the enclosures or simply display the converging guesses.
+\end{proof}
+
+These are recoveries of the effective simulation principle for probabilistic computation \cite[Lemma~6]{dL} and the limit viewpoint of Gold \cite[pp.~28--31]{Gold}, here in terms of observation contracts. A fixed truth bit can always be built into a program. The impossibility concerns unbounded precision on one number or a uniform family of questions. In particular the three numbers of Theorem~\ref{thm:joint} can each be learned individually. When their degree is nonzero, even a randomly chosen finite stopping time cannot make them measurable.
+
+\subsection{A forecast can keep succeeding without a stopping rule}
+
+For a concrete example, also used in our companion on decay rates \cite{DMr}, let $b_i$ be the halting bits and put $x=\sum_{i\ge1} b_i 2^{-2^i}$. Successive digits are separated enough to recover every $b_i$ from $x$. At dates $2^m,\ldots,2^{m+1}-1$ try all $2^m$ partial sums through bit $m$, once each. The omitted tail is less than $2^{-(2^{m+1}-1)}$. At the correct mask the forecast therefore hits tolerance $2^{-j}$ for its date $j$. Every $[k,4k]$ contains a whole such block. An effective way to identify unboundedly many correct dates would compute $x$ by waiting for one sufficiently late. The example can be read as a spectral weight by taking $a=1/2-x/4$ in Proposition~\ref{prop:fixed} and transforming the guesses.
+
+Choosing a time for a monotone measurement has a different consequence. Let computable $x_n\uparrow x$ with $x$ noncomputable. Suppose a randomized, almost surely terminating planner could give a finite list of times at each $k$ with probability at least $\eta_k$ of some error $\le2^{-k}$, where $k\mapsto\eta_k$ is a computable sequence of positive rationals. Collect terminal reports of mass $>1-\eta_k/2$. Their finite union must contain a successful time. Its maximum works by monotonicity and would compute $x$. The decreasing case applies directly to $e^{124n}C(n)$ in \eqref{eq:bit}.
+
+\subsection{Noisy information about a quantum basis}
+
+When the true state is withheld, repeating increasingly reliable estimates on a single specimen raises a compatibility question. State discrimination with post-measurement information was studied by Ballester, Wehner and Winter \cite[Sec.~I]{BWW}. Carmeli, Heinosaari and Toigo \cite[Thm.~1]{CHT} relate the attainable success probability to compatible measurements. Carmeli et al.\ \cite[Secs.~3.1 and 3.3]{CHRST} ask how many copies suffice for a collective measurement whose marginals work on every input state. Here we test only the promised rays. The challenge is to turn a continuing stream of clues into one joint measurement, with no deadline for giving up quantum memory.
+
+\begin{mainthm}[One continuing quantum experiment]\label{thm:qubit}
+Fix $m\ge2$ pairwise distinct unordered pairs of orthogonal rays in $\mathbb C^2$, each represented by unit vectors with algebraic coordinates. Label the two rays in each pair by 0 and 1. One protocol must work for every choice of the unknown pair $c\in\{1,\ldots,m\}$ and label. It receives $k\ge1$ identical copies of the chosen ray and independent classical clues, each equal to 1 with probability $c/(m+1)$. One copy suffices to measure the label with arbitrarily small prescribed risk, each request receiving a fresh specimen. Learning on one run, which never receives replacement copies, is possible exactly for $k\ge m$, even allowing coherent memory. Zero-error almost-sure stopping is impossible at~every~finite~$k$.
+\end{mainthm}
+\begin{proof}
+Estimate the bias to within half the spacing by averaging enough clues, then measure once in the inferred basis. The variance bound gives any requested risk. With $m$ copies, measure one in each basis and keep displaying the answer indexed by the nearest current bias. The strong law gives eventual correctness.
+
+Conversely round any putative learner's display to a bit. At a fixed basis, replacing finitely many initial clues by any prefix law independent of the remaining clues preserves convergence in probability. Every original prefix has positive probability, so the likelihood ratio for this change is bounded by a finite constant.
+
+Fix $\delta>0$. Simulate clues from basis one up to a deterministic time when the display errs with probability $<\delta$ on both its rays. Record the display. Switch the simulated clues to basis two. The prefix observation above gives a later finite time working for both rays of basis two. Repeat through all bases, fixing the entire auxiliary source and times independently of the unknown seed. Each time has a finite bound on clues used, so one can switch beyond the whole prefix potentially used so far. Earlier displays keep their laws.
+
+This experiment induces a single positive operator-valued measure $(M_z)_{z\in\{0,1\}^m}$ on the $k$ copies, with marginals correct to risk $\delta$ for the corresponding basis. Compactness of positive matrices summing to identity gives an exact joint measurement as $\delta\downarrow0$. Each $M_z$ must annihilate one forbidden tensor power per basis, by positivity. In the symmetric space of dimension $k+1$, any $k+1$ distinct ray powers span. In coordinates avoiding infinite slopes their matrix is Vandermonde up to nonzero row and column factors. If $m>k$, all effects vanish on this space, contradicting normalization.
+
+Finally any finite stopping event declaring one label has zero probability on every opposite ray under a zero-error rule. Full support of every finite clue word forces the associated effect for each word to annihilate each such opposite tensor power. On a true ray with nonzero overlap with one of them, the total success probability by any finite time is bounded by one minus that squared overlap, using normalized powers. Cross-basis rays have nonzero overlap at finite $k$. Taking the time limit rules out almost-sure stopping.
+\end{proof}
+
+\subsection{The stationary preparation can contain the answer}
+
+Limit-computable measures already occur as limits of cellular automata from random starts \cite[Cor.~1]{HS}. Here we keep one rule fixed, vary a finite program, and compare two ways to observe the same column.
+
+\begin{mainthm}[Stationary column]\label{thm:array}
+One translation-invariant probabilistic cellular automaton of radius three on $\Z^2$, with a finite alphabet and rational transition probabilities, realizes every limit-computable $x\in[0,1]$ as the mean of independent frozen bits down a marked column of a stationary limit. The starts are computable, with a finite program on every row, and every finite marginal converges. Conversely every limiting one-site bit mean from a computable start is limit computable.
+\end{mainthm}
+\begin{proof}
+The converse follows from finite propagation. For the construction put a permanent marker at zero on every row with an initially zero bit. Start the same finite program to its right on each row. Given computable rationals $x_s\to x$ in $[0,1]$, draw one fresh fair bit per stage, retaining the bits. Let $U_s$ be the lower endpoint of the corresponding dyadic interval. Send $\1_{\{U_s<x_s\}}$ back to the marker only when it changes from the previous proposal, initially zero.
+
+A universal tape machine implements this rule independently on each row. Use a radius-one tape update with optional head, storing a random branch in the head before moving on a later deterministic step. Compose with a shift of the tape by two sites right, so a site uses the three sites immediately to its left. The head advances by one to three sites per tick. On a separate track messages move left one site per tick, injected just left of the sending head at the next tick. A launch at position $j$ and time $t$ arrives at time $t+j$, strictly increasing between launches. The stationary marker absorbs the message. Resolve conflicts on malformed patterns by any fixed priority. The marked start breaks horizontal translation symmetry.
+
+The tape leaves every fixed window. Almost surely $U_s$ tends to a uniform $U\ne x$, so each row sends only finitely many messages and ends with $\1_{\{U<x\}}$. This holds simultaneously on countably many rows. Local convergence gives the asserted law, fixed by the rule since all moving tracks are blank.
+\end{proof}
+
+Starting the process and observing at any finite times gives uniformly computable finite laws. For noncomputable $x$, Theorem~\ref{thm:measure} rules out measurement. A walking observer can still learn empirically. Read a fresh row at each step and average successive disjoint blocks of $\lceil s^2 2^s\rceil$ rows. Their expected averages converge to $x$ and the probabilities of errors above $1/s$ relative to those expectations are summable by the variance bound.
+
+Given one sample \emph{already in the stationary limit}, the same walk needs only
+$\lceil1/(4\alpha\epsilon^2)\rceil$ distinct rows for accuracy $\epsilon$ at risk $\alpha$, by independence. Once the stationary column is supplied, this is the standard biased-coin estimate of Ord and Kieu, \S2~\cite[eqs.~(2.2)--(2.6)]{OK}. The density equals $x$ almost surely. For a halting-degree bias this extra access supplies a noncomputable finite law. The construction provides no finite waiting time for obtaining that state from the start.

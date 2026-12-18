@@ -1,0 +1,96 @@
+\section{Three tests for a fixed spectrum}\label{sec:law}
+
+\subsection{Continuous readings and sharp questions}
+
+Rescale the compact interval to $[0,1]$. For a continuous filter $g$ with effective evaluation, bound and modulus of continuity, approximate $g(x)$ by the expectation of $g(Y/n)$ for $Y$ binomial with parameters $n,x$. This is a polynomial in $x$. The probability of $|Y/n-x|>\delta$ is at most $1/(4n\delta^2)$, giving uniform error control. Its integral follows from the moments, also for a product of independent draws by multiplying moments. In particular $C(t)$ and $D(t)$ are computable at computable finite times. Increasing continuous cutoffs give lower approximations to the mass of any rational open interval.
+
+Even an unbounded nonnegative generator fits the analysis if $C(n)$ is uniformly computable. Use $1-e^{-x}$ as coordinate, with moments given by binomial sums of those readings. The new edge is $1-e^{-R}<1$, with computable inverse there. This preserves degrees, atoms and the sum of their squared masses. The chain below then describes the bounded transform. With a known finite upper bound, the coordinate stays effectively below one, so continuous integration recovers the original moments.
+
+\begin{prop}[Opposite mass tests]\label{prop:mass}
+The edge $R$ is computable exactly when one can compute a positive rational lower bound on $\mu([R,R+2^{-k}))$ for every $k$. For computable $x$, the weight $a_x=\mu\{x\}$ is computable exactly when one can compute $\delta(k)>0$ with
+\[
+ \mu\{y:0<|y-x|\le\delta(k)\}\le 2^{-k}.
+\]
+\end{prop}
+\begin{proof}
+Positive mass below $c$ witnesses $R<c$, giving decreasing upper bounds on $R$. For $p=\mu([R,R+\epsilon))>0$ and $t>0$,
+\begin{equation}\label{eq:log}
+ R\le -t^{-1}\log C(t)\le R+\epsilon+t^{-1}\log(1/p),
+ \qquad e^{Rt}C(t)\downarrow A .
+\end{equation}
+Restricting the integral gives the inequality and bounded convergence gives the limit. A lower bound on $p$ lets us choose $t$ to make the last error at most $\epsilon$. Conversely, given $R$, search below $R+\epsilon$ for a continuous cutoff of positive integral.
+
+Integrals of tents $(1-|y-x|/\delta)_+$ decrease to $a_x$ as $\delta$ decreases to zero. The punctured mass bounds the excess. Given $a_x$, search for excess less than $2^{-k-1}$ and halve that tent's radius. On the smaller interval the tent was at least $1/2$.
+\end{proof}
+
+Every atom has individually computable position. Fix a rational open interval containing it with all remaining mass there smaller than a rational $p$ strictly below its weight. Such constants exist by continuity from above. Search inside this interval for arbitrarily short open intervals of mass $>p$. Each must contain the atom. This uses finite advice. If $x$ is isolated in $\supp\mu$, a rational isolation radius gives the punctured-mass bound in Proposition~\ref{prop:mass}, so its weight is individually computable. Being the only atom is not enough: in Section~\ref{sec:real} take $R=4$, a noncomputable right-c.e.\ $A>0$ and a uniform band on $[5,6]$ in place of the remaining lines. Neither argument decides whether a proposed line exists.
+
+In particular if $R$ is noncomputable, $A=0$. Otherwise the tent construction makes $A$ right-c.e. In either case its individual degree is c.e., as is that of $R$. Indeed the strict upper rational cut of a right-c.e.\ real is enumerable and suffices for bisection. For an irrational real the reverse reduction uses strict comparisons. Rational reals already have degree zero.
+
+\subsection{A window for the edge, a tail for the weight}
+
+For infinite support orthogonalize $1,x,x^2,\ldots$ in $L^2(\mu)$ with alternating leading signs. Each divisor is computable and strictly positive. Polynomials are dense by continuous approximation. Multiplication by $x$ couples degrees differing by at most one, by orthogonality and symmetry, giving the Jacobi matrix
+\[
+ (Ju)_i=-b_{i-1}u_{i-1}+d_i u_i-b_i u_{i+1},\qquad b_i>0,\quad i\ge0,
+\]
+with the first term absent at zero. The root $e_0$ represents $1$ and is cyclic, so the spectrum is exactly $\supp\mu$. For finite support take its cardinality as advice and stop there. The finite Jacobi matrix has simple eigenvalues by the recurrence, and their positions and weights are computable by eigenvalue approximation and interpolation.
+
+Fix a rational norm bound $B>0$ and let $h_L(j)$ be the least eigenvalue of the principal block on $[j,j+L-1]$, keeping the diagonal intact. Write
+\[
+ \eta_L=\frac{10B}{(L+1)^2+1}.
+\]
+The width needed for an accurate trial state is always controlled. Its location is the issue.
+
+\begin{prop}[Placement and normalization]\label{prop:space}
+For infinite support, $R$ is computable exactly when some computable $F(L)$ satisfies
+\begin{equation}\label{eq:window}
+       \min_{0\le j\le F(L)}h_L(j)\le h_L(i)+2\eta_L
+       \qquad(i\ge0,\ L\ge1).
+\end{equation}
+At any line the weight is computable exactly when the unit eigenvector has squared tail beyond some computable $N(k)$ at most $2^{-k}$.
+\end{prop}
+\begin{proof}
+Put $m=L+1$ and $g(j)=j(m-j)$ for $0<j<m$, zero elsewhere. Multiply a unit trial vector $u$ by all integer translates of $g$, extending $u$ by zero to the left. The resulting squared norms sum to $S=(m^5-m)/30$. Since adjacent cutoffs have overlap $S-\tfrac12\sum_j(g(j+1)-g(j))^2$, the sum of trial energies minus $S\ip u{Ju}$ equals
+\[
+ \frac{m(m^2-1)}3\sum_{i\ge0}b_i\operatorname{Re}(\bar u_i u_{i+1}).
+\]
+The sum on the right is at most $B$. A partial window at the left fits into the first block. Averaging and taking the infimum give
+\[
+ R\le\inf_j h_L(j)\le R+\eta_L.
+\]
+Thus \eqref{eq:window} gives error at most $3\eta_L$ by finite computation. Given $R$, a dovetailed search for $h_L(j)<R+2\eta_L$ terminates and this $j$ suffices.
+
+At an atom $x$ solve $Ju=xu$ from $u_0=1$. The recurrence determines computable entries uniquely. Normalizing the solution gives
+\begin{equation}\label{eq:norm}
+ a_x=\left(\sum_{i\ge0}|u_i|^2\right)^{-1}.
+\end{equation}
+For $S_N=\sum_{i=0}^N|u_i|^2$, known $a_x$ lets us search for $a_xS_N>1-2^{-k}$. Conversely the tail bound gives $(1-2^{-k})/S_N\le a_x\le 1/S_N$ and $S_N\ge1$.
+\end{proof}
+
+In the original space this tail measures squared distance of the normalized projected probe from $\operatorname{span}\{f,Hf,\ldots,H^Nf\}$. On an end-probed Jacobi chain these are the first $N+1$ sites. On a spin lattice many directions in a small box may be inaccessible from the probe. Section~\ref{sec:chain} exhibits the difference.
+
+\subsection{An inventory of all lines}
+
+For independent $X,Y$ of law $\mu$, the time average of $e^{-it(X-Y)}$ tends to $\1_{\{X=Y\}}$ and is bounded in modulus by one. Hence
+\begin{equation}\label{eq:return}
+ Q=\Pr(X=Y)=\sum_{x:a_x>0}a_x^2.
+\end{equation}
+This is the mass at zero of the difference law, possibly zero. Thus $Q$ is right-c.e. By Proposition~\ref{prop:mass} it is computable exactly when, given rational $\epsilon>0$, one can choose $\delta>0$ effectively with
+\begin{equation}\label{eq:collision}
+ \Pr(0<|X-Y|\le\delta)<\epsilon.
+\end{equation}
+
+\begin{prop}[Enumeration of spectral lines]\label{prop:list}
+Relative to any oracle, $Q$ is computable if and only if one can enumerate all atoms once each, supplying uniform names for their positions and masses. A finite list need never announce completion.
+\end{prop}
+\begin{proof}
+The list gives lower bounds by \eqref{eq:return}. Conversely for every rational $0<p<1$ choose $\delta$ in \eqref{eq:collision} for $\epsilon=p^2/4$. Enumerate open rational intervals $I$ of length less than $\delta$ with $s=\mu(I)>p$. If $M$ is the largest atomic mass in $I$, or zero in its absence, then
+\[
+ s(s-M)\le s^2-\sum_{x\in I}a_x^2<p^2/4 .
+\]
+A positive supremum is attained since only finitely many masses can exceed any fixed positive threshold. Thus one atom has mass $>3p/4$ and all the rest of the measure there totals $<p/4$. Every atom appears this way.
+
+Short open subintervals of mass $>p/2$ locate the atom. For its mass use a tent at that position with radius supplied by \eqref{eq:collision} for $\epsilon=p\,2^{-k}/2$. Pair the atom with other points under the tent. Their total mass is $<2^{-k}$. To remove duplicates, two candidates of lower bounds $c,d>0$ either coincide or are farther apart than the radius for $\epsilon=cd$. Approximating both positions distinguishes the cases.
+\end{proof}
+
+A fixed line occurs at some finite index on the list computed from $Q$. This proves $\deg_T a_x\le_T\deg_T Q$ for each such line, including a bottom atom if present. Together with the zero case this proves necessity in Theorem~\ref{thm:joint}.

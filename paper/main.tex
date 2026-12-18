@@ -1,0 +1,70 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.6em}}
+\makeatother
+\hypersetup{pdftitle={What a local spectrum can hide},pdfsubject={A decay rate and its edge weight cannot both be noncomputable},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lem}[prop]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\definecolor{lake}{HTML}{00685F}
+\definecolor{clay}{HTML}{B44616}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\title{\vspace{-2.5em}What a local spectrum can hide\\[.3em]\small A decay rate and its edge weight cannot both be noncomputable}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+If we can compute a local correlation at every finite time, can we determine how fast it dies away? Even when all finite experimental histories have uniformly computable probabilities, a single spin can have a decay rate that no single program can measure to arbitrary precision and confidence with almost-sure stopping. For a positive spectral measure with uniformly computable moments on a known compact interval, a noncomputable lowest rate carries zero weight. A line of positive weight has a computable position, but its strength can encode the halting problem. We classify the joint computational difficulty of the lowest rate, its weight and the long-time mean return probability, and every allowed combination occurs in a nearest-neighbour chain. Knowing the mean return probability is equivalent to being able to list every spectral line once with its position and weight. The mean return can be noncomputable even when every line has rational weight. Similar criteria for the rate and for a line weight ask where to look for low energies and how far an eigenvector extends. In a translation-invariant reversible chain, a single bit has a known decay rate and a noncomputable leading weight even though each contributing product-basis term of the evolving observable involves at most twelve sites. For a class of disordered Ising magnets we bound disorder-averaged equilibrium correlations above and below and obtain the logarithmic exponent $d/(d-1)$.
+\end{abstract}
+\begin{center}\small
+\newcommand{\archiveinfo}{Archive: \href{https://doi.org/10.5281/zenodo.25119544}{doi:10.5281/zenodo.25119544}. Theorems~A--F were first deposited there on 12~December~2026.}
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see How this work was done).\\[3pt]
+\archiveinfo
+\end{center}
+\noindent{\small\textit{Keywords}\quad spectral measures, computability, relaxation, quantum measurement\par
+\noindent\textit{2020 MSC}\quad 03D78, 47B36, 60J25, 82C20, 81P15\par}
+
+\medskip
+\noindent For a hidden quantity the physical law fixes the answer. Suppose one finite program must work for every requested accuracy and confidence, and probabilities of finite experimental histories, including preparation, are uniformly computable. In one fixed spin system no such program can stop almost surely and report the decay rate to those specifications. A display on a continuing run can nevertheless converge to the rate almost surely. A coarse interval can still be certified. In a different example, access to a sample already in its stationary limit changes what can be measured.
+{\small\tableofcontents}
+\clearpage
+\input{introduction}
+\input{spectra}
+\input{realizations}
+\input{chain}
+\input{observers}
+\input{magnets}
+\input{discussion}
+\appendix
+\input{rules}
+\input{estimates}
+\input{references}
+\end{document}

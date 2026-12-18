@@ -1,0 +1,107 @@
+\section{Two ways to change a decay curve}\label{sec:intro}
+
+Put all the signal in a line of rate 2. Move just one part in a million to rate 1.
+The correlation changes by less than a millionth at every time, yet its final rate halves.
+Now start with a line of rate 1 and move half its weight a little to the right.
+The rate stays put. The coefficient of the slowest exponential halves.
+At any fixed time a small enough shift barely affects the reading.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\ttl in {0/{Move a little weight far},7.5/{Move half the weight a little}}{
+\begin{scope}[xshift=\x cm]
+\node[font=\small\bfseries] at (3.3,2.8) {\ttl};
+\draw[black!55,->] (.45,0)--(6.25,0) node[below left,text=black]{rate};
+\draw[black!55] (.45,0)--(.45,2.12);
+\draw[black!45,dashed] (.45,2)--(4.97,2);
+\node[left] at (.43,2) {$1$};
+\ifdim\x pt<1pt
+ \draw[clay,line width=1.5pt] (1.55,0)--(1.55,.30);
+ \fill[clay] (1.55,.30) circle (2.7pt) node[above=3pt] {$p$};
+ \draw[lake,line width=1.5pt] (4.75,0)--(4.75,1.70);
+ \fill[lake] (4.75,1.70) circle (2.7pt) node[left=4pt] {$1-p$};
+ \node[below] at (4.75,0) {$2$};
+ \node at (3.3,-.84) {$R=1,\quad A=p$};
+\else
+ \draw[lake,line width=1.5pt] (1.55,0)--(1.55,1);
+ \fill[lake] (1.55,1) circle (2.7pt) node[above=3pt] {$1/2$};
+ \draw[clay,line width=1.5pt] (2.68,0)--(2.68,1);
+ \fill[clay] (2.68,1) circle (2.7pt) node[above=3pt] {$1/2$};
+ \node[below] at (2.68,0) {$1+\delta$};
+ \node at (3.3,-.84) {$R=1,\quad A=1/2$};
+\fi
+\node[below] at (1.55,0) {$1$};
+\end{scope}}
+\end{tikzpicture}
+\caption{Schematic spectra after the changes. The small weight and the separation are exaggerated for visibility. Height is probability mass. The change in the correlation is at most $p$ on the left and $t\delta/2$ on the right. Neither bound controls the change in the corresponding limiting quantity.}\label{fig:move}
+\end{figure}
+
+\noindent Given either pair of lines we can calculate the answer. Can the uncertainty persist in \emph{one fixed system} even when we know the program for all its local rules?
+
+Let $\mu$ be a probability measure on a known compact interval. Its $j$th moment is the average $\int x^j\,d\mu(x)$. Assume these moments are uniformly computable. For the spectral measure of a bounded self-adjoint $H$ at a unit probe $f$, they are $\ip f{H^j f}$. A \emph{line} is an atom of $\mu$, its weight the mass at that point. Write
+\begin{align}
+ C(t)&=\int e^{-tx}\,d\mu(x), &D(t)&=\int e^{-itx}\,d\mu(x),\nonumber\\
+ R&=\min\supp\mu, &A&=\mu\{R\},\qquad
+ Q=\lim_{T\to\infty}\frac1T\int_0^T |D(t)|^2\,dt .\label{eq:data}
+\end{align}
+We call $A$ the \emph{edge weight}, also when it vanishes. For reversible relaxation, $H$ is minus the generator and $C$ is a normalized equilibrium correlation. For closed evolution, $D$ is a return amplitude. We use the same spectral law in these two experiments. A mode orthogonal to the probe leaves no trace in either. Thus $R$ can differ from the gap of the full system.
+
+A real is \emph{computable} if one program returns rational enclosures of width at most $2^{-k}$ on request $k$. A right-c.e.\ real is a limit of computable decreasing rational approximations, allowing ties. Left-c.e.\ reverses the direction. A computably enumerable (c.e.) set has a program listing its members. Turing degrees compare what can be computed given arbitrarily precise answers as an oracle. A c.e.\ degree is that of a c.e.\ set, with $\mathbf 0$ denoting computability and $\mathbf 0'$ the halting degree. Throughout, individual algorithms may contain finite constants specific to the system.
+
+The three numbers restrict one another. If a line at the edge has weight at least $p>0$, then $0\le -t^{-1}\log C(t)-R\le t^{-1}\log(1/p)$. For one fixed system a single rational $p$ below that weight can be built into a program, which then computes $R$ from the finite-time readings. Knowing $Q$ to arbitrary precision likewise suffices to compute each fixed line weight. Every degree pattern consistent with these two restrictions occurs.\par\pagebreak
+The letters in bold describe computational difficulty. The last inequality says that a program given arbitrarily accurate values of the mean return can recover the edge weight for this fixed system.
+\begin{mainthm}[Joint spectral degrees]\label{thm:joint}
+Each of $R,A,Q$ is individually right-c.e. Every atom of positive mass has computable position, so a noncomputable $R$ forces $A=0$. The possible degree triples $(\mathbf r,\mathbf a,\mathbf q)$ of $(R,A,Q)$ are exactly the triples of c.e.\ degrees with
+\[
+  (\mathbf r=\mathbf 0\ \text{or}\ \mathbf a=\mathbf 0)
+  \qquad\text{and}\qquad \mathbf a\le_T\mathbf q .
+\]
+Here $\mathbf a=\mathbf 0$ means that $A$ is computable, possibly positive. All occur for an end probe on a nearest-neighbour half-line with computable, possibly site-dependent couplings.
+\end{mainthm}
+
+\begin{table}[ht]
+\centering\small
+\caption{Information equivalent to computability for a fixed probe. The chain is obtained by orthogonalizing successive powers of $H$ on the probe.}\label{tab:tests}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.282\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}@{}}
+\toprule
+Quantity & What suffices and is necessary\\
+\midrule
+Continuous response & The given moments give uniform access to every computable continuous filter with effective modulus. Conversely the monomial filters return the moments.\\
+Lowest rate $R$, infinite support & A computable search distance for a window (a consecutive block of sites) within the energy tolerance of Section~\ref{sec:law}.\\
+Weight of an atom of positive mass & A computable bound on the tail of the normalized eigenvector, measured by its squared norm beyond a cutoff in the chain.\\
+Mean return $Q$ & An effective enumeration of the lines with both positions and masses, without repetitions.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The key to the joint restriction is a collision probability. For two independent draws $X,Y$ from $\mu$ there is an exact identity $Q=\Pr(X=Y)$. Controlling the error in that probability separates large atoms from each other and recovers their weights. Conversely, one can turn a line into a narrow continuous band at a very late stage of a computation. Its contribution to equality vanishes, while all coarse readings barely change.
+
+\subsection{What earlier results already give}
+
+\paragraph{Individual spectra.}
+Pour-El and Richards \cite[main result]{PER} proved computability of individual eigenvalues of effectively determined self-adjoint operators and the failure of computability for their sequence in general. The position assertion and its consequence for $R$ recover the individual result in scalar form. The measure argument is also the real-line counterpart of Kautz's atom theorem on Cantor space \cite[Prop.~2.4]{HP}. Lower information about closed spectra is classical \cite[Thm.~8 and Cor.~11]{BD}. The inverse norm formula and the return identity below are the Christoffel function formula \cite[Thm.~9.7]{Simon} and Wiener's lemma \cite[Sec.~6]{CEF}.
+
+The Eigenvector Theorem of Pour-El and Richards \cite{PERb} gives a computable self-adjoint example with a simple zero eigenspace containing no nonzero computable vector. Avigad, Gerhardy and Towsner \cite[Thms.~5.1 and 5.5]{AGT} give a computable system in which the norm of the invariant projection of a computable observable computes the halting problem. Thus individual noncomputable weights already arise at the abstract operator level. In the former, square the operator $T$ and take a computable basis vector $f$ with nonzero projection $Pf$ onto its kernel. A computable weight $\norm{Pf}^2$ would make $Pf$ computable, since $\norm{(D_j-P)f}^2\le\ip f{D_jf}-\norm{Pf}^2$ for $D_j=(I+jT^2)^{-1}$. In the latter, the example uses invertible rotations, and for the Koopman unitary $U$ the operator $2I-U-U^*\ge0$ has the same fixed space as kernel and computable moments. Our questions concern the simultaneous degrees, the information in the return probability and their realization by local rules.
+
+\paragraph{Uniform algorithms.}
+The Solvability Complexity Index (SCI) measures how many successive limits an algorithm needs on a class with prescribed input access. Hansen \cite[Sec.~3]{Hansen} introduced the index for spectral computation. Ben-Artzi et al.\ \cite[Thm.~7.5]{BA} classify bounded operator problems, distinguishing matrix access from additional control of entries far from the diagonal. Colbrook and Hansen \cite[Thm.~3.13]{CH} treat the gap decision and distinguish multiplicity, isolation and accumulation at the bottom. Colbrook \cite[Thms.~3.1, 3.2 and 5.2]{Col} treats spectral projections on open sets and spectral types. In particular a diagonal spectral mass at the singleton $\{1\}$ for his discrete Schr\"odinger class admits one limit and fails uniform error control. Colbrook and Coote \cite[Sec.~1]{CC} study sharp bounds for spectral types with finitely described potentials.
+
+A failure of uniform error control leaves open whether each particular answer has its own algorithm. Here the input is the scalar moment sequence and the object classified is the information in the three \emph{values}. We add the necessary and sufficient window test, the converse from $Q$ to an enumeration, the simultaneous realization in Theorem~\ref{thm:joint} and the local constructions below. The tail test translates the classical norm formula into an accuracy criterion. In particular the weight can be noncomputable with the entire support known. Hege, Moscolari and Teufel \cite[Thms.~1.1 and 2.10]{HMT} use local patches to recover full spectra with suitable patch access. For one endpoint we need only a bound on where a competitive patch occurs, a condition we also prove necessary.
+
+\paragraph{Physical questions.}
+Undecidability across families of Hamiltonians occurs for the spectral gap \cite[Thm.~3]{CPW} and thermalization \cite[Thms.~1 and 2]{SM}. Xu et al.\ \cite[Thms.~2.5 and 3.1]{Xu} give convergent upper bounds on the bulk gap and rule out a general algorithm for convergence from below, while Lin \cite[Thms.~1 and 2]{Lin} proves rapid mixing undecidable for families of local Lindbladians even with a uniform gap. Sandhu \cite{Sandhu} encodes halting in Gibbs uniqueness at fixed temperature by varying the interaction table. Our question concerns a fixed local signal with computable finite readings.
+
+The distinction also occurs for random-walk spectral radii \cite[Lemma~1.2 and Remark~1.3]{BO}. Even given a word-problem algorithm, one cannot uniformly approximate the radius from above. Individual noncomputable radii occur for groups with undecidable word problem. A quantum phase transition can also have a noncomputable location \cite[Thm.~1]{PLC}.
+
+Two companion papers by the present authors treat neighbouring questions.
+\emph{When a local cost makes decay rates computable} \cite{DMr} gives finite-box bounds for the excitation gap under a cost per occupied site in its translation-invariant self-adjoint setting, and criteria for that control to reach a measured rate.
+\emph{A classical magnet with a noncomputable ordering temperature} \cite{DMm} studies a thermal ordering threshold whose inverse temperature encodes halting.
+Here the cost can coexist with a noncomputable coefficient of a known exponential. The proofs below are self-contained with respect to both companions.
+
+\paragraph{Reading guide.}
+Sections~\ref{sec:law} and~\ref{sec:real} prove Theorem~\ref{thm:joint}.
+For the homogeneous spin example, go directly to Section~\ref{sec:chain} and take the local implementation in Appendix~\ref{app:rules} as given.
+Section~\ref{sec:observer} needs only the definition of computability.
+Section~\ref{sec:mag} gives the magnetic predictions and explains the estimates proved in Appendix~\ref{app:mag}.

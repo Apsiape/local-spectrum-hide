@@ -1,0 +1,170 @@
+\section{Rare regions and thermal overlap}\label{app:mag}
+
+We prove Theorem~\ref{thm:ising}. Throughout this appendix $c,C$ denote positive bounds which can change between estimates. Write $a=(d-1)/d=1/p$. The upper bound uses a cut through a layer with few long connections. The lower bound uses interpolation on a fixed number of bonds to isolate one coefficient of the probe.
+
+\subsection{Static and dynamic comparison}
+
+At fixed couplings take independent comparison edges with probabilities $p_e=1-e^{-2|K_e|}$. Averaging over the bonds gives independent percolation of parameter $q$. We use a finite set $S$ containing the origin with
+\[
+ m_S=q\sum_{i\in S,\,j\notin S,\,i\sim j}
+            \Pr_q(0\longleftrightarrow i\text{ in }S)<1 .
+\]
+Subcritical exponential decay \cite[Thm.~1.1]{DCT} gives such a cube. For $2dq<1$ take a singleton. Explore a seed's component inside its translate of $S$ in the remaining graph. Remove just that component and queue new seeds across open edges leaving the translate from it. Ignore duplicates and removed vertices. Edges induced on unseen vertices retain their independent law. The conditional mean of the number $Y$ added is at most $m_S$ and $Y\le2d|S|$. Hence $\E(e^{h(Y-1)}\mid\text{past})\le r<1$ for sufficiently small $h>0$, by Taylor's inequality. The probability the queue survives $k$ steps is at most $e^h r^k$ by iteration on surviving paths. Each step accounts for at most $|S|$ sites. On every subgraph this gives
+\begin{equation}\label{eq:perc}
+ \Pr_q(|\mathcal C_i|\ge n)\le C e^{-cn}
+\end{equation}
+for the component of $i$.
+
+Up to a constant the Gibbs edge factor is
+$(1-p_e)+p_e\1_{\{\sigma_i\sigma_j=\operatorname{sgn}K_e\}}$.
+Introduce an open edge for the second term, as in the Edwards--Sokal expansion \cite{ES}. Given spins the open probabilities are at most $p_e$ and the choices independent. The same upper bound holds conditional on any previously exposed edges. Compare two pinnings on a set $U$ with common other boundary conditions. Explore from $U$ using a fresh common uniform for each edge, comparing both conditional open probabilities to $p_e$. Enlarge the explored set on comparison openings. Every edge leaving the resulting set is closed in both expansions, so the two remaining spin laws coincide and can be coupled identically. Common exterior pins can be treated as fixed fields. This is a disagreement percolation argument \cite{vBM} valid also with signed couplings.
+
+Variation on $V$ is bounded by the comparison connection probability from $U$ to $V$. Summing \eqref{eq:perc} over boundary sites gives exponentially small mean influence on fixed interior sets and almost-sure uniqueness by summability. Conditioning on one support bounds static covariances by twice the product of sup norms times the connection probability. This holds at fixed disorder even for disorder-dependent functions of the spins.
+
+Backward dependence from $M$ sites over time $s$ reaches distance $r$ with probability at most $M(2ds)^r/r!$, by counting ordered clock paths. This constructs the infinite dynamics and passes finite-volume detailed balance to it. The Dirichlet form for local $g$ is
+\[
+ \mathcal E_K(g)=\sum_i\mu_K\Var_i(g)
+  =\tfrac12\sum_i\mu_K\bigl[c_i(\sigma)|g(\sigma^i)-g(\sigma)|^2\bigr],
+\]
+where $\Var_i$ conditions on all other spins, $\sigma^i$ flips $i$ and the flip rate $c_i\le1$. At boundary distance $r\ge C_d(s+1)$ the mean absolute error in a bounded local time covariance from using a finite box is at most $Ce^{-cr}$. Indeed couple the clocks in half the buffer and use static comparison for the initial spins there. For supports separated by such $r$, truncate the evolved function at distance $r/2$ and apply static comparison. The same bound follows for the mean absolute time covariance. For growing supports the prefactors grow at most polynomially in support sizes and buffer width, by the path and pair counts.
+
+\subsection{No slower contribution}
+
+In a box of maximum side $n$ write $\tau$ for the inverse heat-bath gap. We claim that for all sufficiently large $u$,
+\begin{equation}\label{eq:good}
+ \Pr_K\{\sup_{\rm boundary}\tau>\exp(Cu^a)\}\le C n^{2d}e^{-cu}
+\end{equation}
+where the supremum includes mixed boundaries with some exterior spins pinned and the remaining boundary edges free.
+
+\paragraph{Counting.}
+For a subrectangle $B_1$ of longest side $\ell$, put $h_\ell=\max(1,\lfloor\sqrt\ell/16\rfloor)$. Let $X$ count vertices in comparison components of size at least $h_\ell$ inside $B_1$. In the averaged Bernoulli law explore whole components successively, padding by zeros to $|B_1|$ steps. By \eqref{eq:perc} the conditional exponential moment for the size counted at a step is at most $1+C e^{-\theta h_\ell}$ for small $\theta>0$. Jensen gives
+\[
+ \E_K\exp(\theta\,\E_{\rm comp\mid K}X)
+ \le\E_q e^{\theta X}
+ \le\exp(C\ell^d e^{-\theta h_\ell})\le C_0 .
+\]
+There are at most $n^{2d}$ rectangles. Off an exceptional event of the size in \eqref{eq:good}, all these conditional expectations are at most $u$.
+
+\paragraph{Separation.}
+Split a rectangle along its longest side into two children with $w\ge\lfloor\sqrt\ell\rfloor$ overlap layers. Call the exclusive ends $U,V$. In each layer of the last half of the overlap count sites reached from $U$ by comparison paths confined to the prefix ending there. Counted sites belong to long components. The layers are disjoint, so one has conditional expected count at most $3u/w$. Expose only that prefix. Closing every forward edge there from its $N_1$ reached sites costs probability at least $e^{-2BN_1}$. Any crossing would need a first forward exit. Jensen therefore gives
+\[
+ \eta=\Pr_{\rm comp\mid K}(U\not\longleftrightarrow V)
+       \ge e^{-6Bu/w}.
+\]
+At any scale, including zero overlap, closing an entire transverse cut gives $\eta\ge e^{-2B\ell^{d-1}}$.
+
+\paragraph{Recursion.}
+The conditional kernels between the ends contract oscillation by $1-\eta$ by static comparison. Their composition on $U$ is a conditional expectation times its adjoint, with nonconstant eigenvalues at most $(1-\eta)^2$. Thus centered functions of opposite ends have correlation at most $1-\eta$ in modulus. The map adding two such functions has squared norm at most $2-\eta$. Applying the adjoint estimate to a centered $g$ and subtracting from twice its variance gives
+\[
+ \eta\Var(g)\le\mu\bigl[\Var(g\mid U)+\Var(g\mid V)\bigr].
+\]
+Each conditional variance uses the opposite child, pinning the conditioned end and inheriting the free and pinned parts of the parent boundary. Bound it by the largest child inverse gap times its single-site form. Averaging $k$ choices with disjoint overlaps counts each site at most $1+1/k$ times on average. Thus the recursion factor is at most $(1+1/k)/\min\eta$.
+
+Use central splits with each child length in the split direction at most $7\ell/8$ on large scales. Every $d$ steps reduce the longest side by at least this factor.
+\begin{itemize}
+\item For $\ell\ge u^2$ fit $\lfloor\sqrt\ell/8\rfloor$ disjoint overlaps of width $\lfloor\sqrt\ell\rfloor$ in the middle half. The added log cost $C(B+1)(u+1)/\sqrt\ell$ sums to $O(1)$ along a branch.
+\item For $u^{1/d}\le\ell<u^2$ take a single central overlap of width $\lfloor\ell/4\rfloor$. The log costs $\log2+CBu/\ell$ sum to $O(\log u+u^a)$.
+\item Below $u^{1/d}$ bisect without overlap. Whole-cut log costs sum to $O(1+Bu^a)$ by geometric decrease, and the one-site inverse gap is one.
+\end{itemize}
+This proves \eqref{eq:good}. Use a box of side $O(t+1)$ with sufficiently large buffer and set $u=\epsilon(\log t)^p$, $C\epsilon^a<1/2$. The finite centered covariance of one product on good boxes is at most $e^{-\sqrt t}$. Exceptional probability and truncation error are bounded by $Ce^{-c(\log t)^p}$ since $p>1$. For nearby matrix entries use Cauchy--Schwarz at time $t/2$ and count $O_D((t+1)^d)$ neighbours per row. For distant entries sum the exponential separation bound. The absolute row and column bounds give the upper estimate in \eqref{eq:mag} by the Schur test. Static comparison gives the bound at zero.
+
+\subsection{An ordered cube with weak exterior bonds}
+
+In a cube of $N_L=L^d$ sites write $S_L=L^{d-1}$. Suppose all internal couplings exceed or equal $H_*$ and outgoing magnitudes are at most $\delta$. We construct an odd sign $r$ whose conditional disagreement probability at any specified site, given either sign and any exterior, is at most $1/16$. Its stationary mean rate of change is at most $2N_L e^{-3S_L/4}$ for $N_L\ge16$.
+
+Join disagreeing internal edges sharing a square. Each connected part $\gamma$ is a cut. Every square meets it evenly, since all disagreeing edges in that square belong to one part, and squares generate the cycle space by commuting coordinate steps. Choose the smaller side $T_\gamma$ by a fixed rule depending only on the cut, including in a tie. Toggle all those sides modulo two. The remaining uniform spin defines $r$. Toggling any subcollection removes exactly those parts and preserves $r$.
+
+Put $m=|\gamma|$, $v=|T_\gamma|$. The numbers of occupied columns $P_j$ along each axis satisfy $\prod_j P_j\ge v^{d-1}$ by Loomis--Whitney. Indeed apply the entropy chain rule to the coordinate projections of a uniform site of $T_\gamma$. Each coordinate appears $d-1$ times with at most its full past conditioned on. At most $v/L$ columns per direction are full. Each partial column has a cut, whence
+\[
+ m\ge d(v^a-v/L)\ge v^a/2,\qquad v\le(2m)^p\le4m^2,\qquad v/L\le2m .
+\]
+At most $2m+2dv/L\le(2+4d)m$ exterior bonds touch this side. For any prescribed collection the removal map is injective. The internal gain and worst boundary loss give probability at most $e^{-\kappa\sum_\gamma m_\gamma}$ for their joint presence, even conditional on $r$.
+
+Edge adjacency has degree at most $6(d-1)$. A depth-first walk on a spanning tree counts at most $b^{m-1}$ parts through one edge. If a chosen site belongs to a smaller side, one of at most $4m^2$ fixed edges must cross the cut. Start a connected ordering there with a parent edge for each new vertex. Among the first $\min(N_L,4m^2+1)$ vertices one lies outside. Summing $4m^2 b^{m-1}e^{-\kappa m}$ proves the disagreement estimate.
+
+Let $V$ sum the smaller volumes including overlaps. Expand $e^{2V/L}$ as a product of $1+(e^{2v/L}-1)\1_{\{\gamma\text{ present}\}}$ over candidates. Using the joint estimate, $e^x-1\le xe^x$ and at most $dN_L b^{m-1}$ candidates gives
+\[
+ \log\mu(e^{2V/L}\mid r)
+ \le\frac{8dN_L}{L}\sum_{m\ge1}m^2 b^{m-1}e^{-(\kappa-4)m}< S_L/10,
+\]
+by $\sum_{m\ge1}m^2 x^{m-1}=(1+x)/(1-x)^3$. Markov's inequality bounds $\Pr(V\ge(N_L-2)/2)$ by $e^{-3S_L/4}$. For adjacent configurations of opposite sign one endpoint must meet that threshold, since each differs from its uniform sign at at most $V$ sites. Count stationary flow in both directions by detailed balance to obtain the rate claimed above.
+
+\subsection{Isolating a coefficient without changing the material}
+
+Choose $x\in U$ of minimal first coordinate. Take a fixed rectangle $W$ containing the full $D$-neighbourhood of $U$ and two extra layers. Put disjoint $L$-cubes just outside the left and right faces, with contact vertices $v_1,v_2$ in the cubes. Make one tree from the straight path left from $x$ to $v_1$. It includes no other site of $U$. The remaining vertices of $W$ connect to the right face by lines parallel to the first coordinate. Take a spanning tree there attached to $v_2$. Figure~\ref{fig:trees} shows the two trees in the plane.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.99cm,y=.77cm,font=\small]
+\fill[black!3] (-.48,-.58) rectangle (7.48,6.58);
+\draw[black!55,dashed] (-.48,-.58) rectangle (7.48,6.58);
+\node[left] at (-.68,6) {$W$};
+\draw[clay,very thick] (-1,3)--(3,3);
+\foreach \i in {0,...,3} \fill[clay] (\i,3) circle (2.2pt);
+\draw[lake,thick] (7,0)--(7,6) (4,3)--(8,3);
+\foreach \j in {0,1,2,4,5,6}{
+  \draw[lake,thick] (0,\j)--(7,\j);
+  \foreach \i in {0,...,7} \fill[lake] (\i,\j) circle (1.9pt);
+}
+\foreach \i in {4,...,7} \fill[lake] (\i,3) circle (1.9pt);
+\foreach \i/\j in {3/3,4/3} \draw[black,line width=.8pt] (\i,\j) circle (5pt);
+\node[above=5pt] at (3,3) {$x$};
+\fill[clay] (-1,3) ++(-3pt,-3pt) rectangle ++(6pt,6pt);
+\fill[lake] (8,3) ++(-3pt,-3pt) rectangle ++(6pt,6pt);
+\node[left=3pt] at (-1,3) {$v_1$};
+\node[right=3pt] at (8,3) {$v_2$};
+\end{tikzpicture}
+\caption{The circled pair $U$ has diameter one. The path from $v_1$ meets $U$ only at $x$. All sites of $W$ off this path connect to $v_2$ along their rows and the right edge. At the polynomial evaluation used below, each spin in $W$ equals its label times its root spin.}\label{fig:trees}
+\end{figure}
+
+Let $E_W$ be all $m$ edges meeting $W$. Demand the event $B_U$ that internal bonds of both cubes are strong positive and all outgoing bonds except those in $E_W$ are weak. Its probability $P_U\ge e^{-C L^d}$ is independent of the settings on $E_W$. Delete those $m$ edges temporarily and denote equilibrium by $\pi$. Finite bond changes preserve uniqueness by bounded reweighting, and spins in $W$ are now independent fair signs. For $u_e=\tanh K_e$ put
+\[
+ D_u=\prod_{ij\in E_W}(1+u_{ij}\sigma_i\sigma_j),\qquad
+ Z_u=\pi D_u,\qquad \mu_u=D_u\pi/Z_u .
+\]
+For the two cube signs define $I_\pm=\1_{\{r_1=\pm1,\,r_2=+1\}}$ and the centered test
+$g_u=Z_u[I_+\pi(D_u I_-)-I_-\pi(D_u I_+)]$.
+For any $f$ independent of $u$,
+\begin{equation}\label{eq:poly}
+ \mu_u(fg_u)=\pi(fD_u I_+)\pi(D_u I_-)-\pi(fD_u I_-)\pi(D_u I_+).
+\end{equation}
+This polynomial has degree at most two in each variable. Centering $f$ at the actual disorder makes no difference. The test has bounded sup norm depending only on $m$. On $B_U$ the density relative to $\pi$ is at most $e^{2Bm}$. Apply the preceding exceptional-volume estimate under $\pi$ and count both directions of flow under $\mu_u$. Since only the two signs can change the test,
+\begin{equation}\label{eq:energy}
+ \mathcal E_K(g_u)\le C L^d e^{-3S_L/4}.
+\end{equation}
+
+Take three separated intervals of positive probability in the law of $u_e$. Evaluation of any quadratic at any $y\in[-1,1]$ is integration against a bounded signed weight on that law. Draw one independent node conditionally in each interval, apply Lagrange interpolation and average. At a node the weight is its coefficient averaged over the other nodes divided by its interval probability. Tensor over the $m$ edges. This evaluates \eqref{eq:poly} using only the actual exchange distribution.
+
+Assign signs $\xi_i$ to $W$, with both exterior roots labelled $+1$. Evaluate at zero off the forest and $y_{ij}=\xi_i\xi_j$ on it. The factors force $\sigma_i=\xi_i\sigma_{v_{j(i)}}$ for tree index $j(i)$. Integrating over the fair spins in $W$ gives one for every exterior assignment, since a single assignment has density $2^{|W|}$. Average uniformly over labels with multiplier $\prod_{i\in U}\xi_i$. For $f=s_{U'}$ the answer vanishes unless $U'\cap W=U$, which forces $U'=U$ by the diameter bound. For that term the result is
+\[
+ \pi(I_+)\pi(I_-)\left[
+ \pi(\sigma_{v_1}\sigma_{v_2}^{|U|-1}\mid I_+)
+ -\pi(\sigma_{v_1}\sigma_{v_2}^{|U|-1}\mid I_-)\right].
+\]
+The bracket exceeds one by the two disagreement bounds, conditioning on each exterior and using the union bound. The probabilities sum to $1/2$ by symmetry. Flipping cube one exchanges the events at log cost at most $4d\delta S_L$. Hence their product is at least $e^{-S_L/4}/16$.
+
+For odd-only probes, regardless of the number of support points, use $g_u=Z_u r_1$. Then $\pi(fD_u r_1)$ is separately linear, two nodes suffice, and the surviving term is $\pi(\sigma_{v_1}r_1)\ge7/8$. The energy bound is unchanged.
+
+\subsection{Summation and effective bounds}\label{app:eff}
+
+Combine the interpolation and label weights into one bounded signed function $w_U(u)$. Work in the joint Hilbert space averaging thermal inner products over disorder, with $P_s$ acting at fixed disorder. Set
+\[
+ G_U=\1_{B_U}w_U(u)g_u/P_U,\qquad
+ M_{UU'}(s)=\ip{G_U}{P_s f_{U'}} .
+\]
+At zero this matrix is diagonal with entries at least $e^{-S_L/4}/16$. At fixed disorder use $\norm{(P_s^K-I)g_u}^2\le s\mathcal E_K(g_u)$ and Cauchy--Schwarz \emph{before} averaging on $B_U$. Its probability cancels the denominator, giving
+\[
+ |M_{UU'}(s)-M_{UU'}(0)|\le C\sqrt{sL^d}\,e^{-3S_L/8}.
+\]
+Taking the square root of an averaged energy instead would lose a factor $P_U^{-1/2}$.
+
+Set $s=t/2$ and $L=\lceil[M_0\log(t+2)]^{1/(d-1)}\rceil$ for $M_0>16(d+2)$. Out to distance $C_d'(t+1)$ the $O_D((1+t)^d)$ errors per row or column sum to $o(e^{-S_L/4})$ by the exponent margin $1/8$. Farther away the tests occupy radius $O_D(L)$. The separation estimate with $1/P_U\le e^{C L^d}$ gives tails bounded by a polynomial in $t,L$ times $e^{C L^d-ct}$. The Schur test gives $\norm{M(s)z}_2\ge e^{-S_L/4}\norm z_2/32$ on arbitrary finite restrictions.
+
+The Gram matrix of the $G_U$ has norm at most $e^{C L^d}$. For pairs within distance $O_D(L)$ use the sup bounds and for the rest sum static comparison, using thermal centering even when coefficients depend on distant disorder. By adjunction
+$\sum_U|\ip{G_U}h|^2\le e^{C L^d}\norm h^2$.
+Apply this to $h=P_s F$ with $\norm h^2=C_z(2s)$. Since $L^d=O((\log t)^p)$ this proves the lower estimate in \eqref{eq:mag}. Monotonicity gives the static lower bound.
+
+\paragraph{Effectivity.}
+Supply $d,D,B$ and a name for the bond law on $[-B,B]$ permitting effective integration of continuous computable functions. Separately supply effective thresholds $\delta,H_*$ as in Theorem~\ref{thm:ising} and positive rational lower bounds for the probabilities of the two bond events. Continuous integration alone generally gives only upper information about these closed events, so the name for the law need not certify such lower bounds. Compute $m_S$ as a finite polynomial in $q$ and search for a certified upper bound below one. Use two separated intervals for all odd-only probes and three when even products are included. Find them by searching for positive lower bounds on the masses of open intervals with disjoint closures. For the queue one may bound the Taylor remainder by $h^2(2d|S|+1)^2e^{h(2d|S|+1)}/2$. The exponential tails and scale sums are geometric bounds. For minimum interval mass $\beta$ and separation $\Delta$, each interpolation weight is bounded by $2/(\beta\Delta)$ in the linear case and $4/(\beta\Delta^2)$ in the quadratic case. There are at most $2^{(2D+1)^d}$ shapes per anchor, and polynomial losses against exponentials can be bounded beyond a computable cutoff by differentiation and doubling. These estimates give effective constants in \eqref{eq:mag}. With normalized constants $c',C'$ the second ratio in \eqref{eq:exponents} then errs by at most $\max(|\log c'|,|\log C'|)/\log\log t$ for large $t$.
+
+The finite-time readings need only the name for the law. At computable finite times with computable probe data, truncate space by the path and comparison bounds, enumerate the finite Gibbs weights, exponentiate the finite generator with a norm remainder and integrate over the finite bond law. For a computable wave vector also truncate the displacement sum. The exponents themselves require only the class promise.

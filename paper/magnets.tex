@@ -1,0 +1,48 @@
+\section{What remains visible in a disordered magnet}\label{sec:mag}
+
+A slow decay need not hide a number. In a random magnet a locally ordered cube of side $L$ can take a time exponential in its surface area to reverse. Its occurrence costs an exponential in its volume. Balancing $L^{d-1}$ against $\log t$ suggests a bulk correlation of order $\exp[-\mathrm{const}\,(\log t)^{d/(d-1)}]$. To turn this argument into a measurement law one must exclude still slower regions and show that the probe actually sees the slow motion. A product of two spins can be insensitive to reversing a whole cube.
+
+The rare-region picture goes back to Griffiths \cite{Griff}. Dhar, Randeria and Sethna \cite[pp.~485--489]{DRS} give a cluster lower bound for diluted systems. Cesi, Maes and Martinelli \cite[Thms.~2.1 and 3.3]{CMM} obtain the two-dimensional upper logarithmic power, with a correction. Alexander et al.\ \cite[Thms.~1.1 and 1.2]{ACC} treat the subcritical comparison criterion below, with general upper estimates and lower bounds for dilution. In a separate paper, under its hypotheses, Cesi, Maes and Martinelli \cite[Thms.~3.2(b) and 3.3(a)]{CMMG} give an averaged upper estimate with a logarithmic correction and a one-spin lower estimate in all $d\ge2$ for laws with a sufficiently strong positive atom and weak bonds of positive probability. We recover the logarithmic power. The content here is a matching pair of bounds without logarithmic losses, uniform as quadratic forms over the probes below. In particular the lower bound is uniform over deterministic superpositions of bounded-diameter products and the strong bonds need only satisfy a threshold event. Within this form the bonds may be signed, the coefficients may cancel coherently and, with three support points, even observables are included.
+
+On $\Z^d$, $d\ge2$, give spins $\sigma_i=\pm1$ zero-field Gibbs weight proportional in finite volume to $\exp(\sum_{ij}K_{ij}\sigma_i\sigma_j)$. Nearest-neighbour couplings are independent with one bounded law, $|K|\le B$, and remain fixed during the dynamics. At independent rate-one clocks replace each spin by a draw from its conditional Gibbs law. Denote equilibrium by $\mu_K$ and the heat-bath semigroup by $P_t^K$.
+
+For nonempty sets $U$ of sup-norm diameter at most a fixed $D$, put
+\[
+ s_U=\prod_{i\in U}\sigma_i,\qquad f_U=s_U-\mu_K s_U,\qquad
+ F=\sum_U z_U f_U,\qquad C_z(t)=\E_K\ip F{P_t^K F}_{\mu_K}.
+\]
+The complex coefficients are deterministic, finitely supported and indexed by distinct sets. Center within each sample, then average its correlation over disorder before taking logarithms.
+
+\begin{mainthm}[Bulk relaxation]\label{thm:ising}
+Let $q=\E(1-e^{-2|K|})$ be below the independent bond percolation threshold. Assume positive probabilities of $|K|\le\delta$ and $K\ge H_*$ with
+\[
+ 0<\delta\le1/(16d),\qquad
+ \kappa=2H_*-2(2+4d)\delta>4+\log(128d b),\qquad b=[6(d-1)]^2 .
+\]
+Use all odd-cardinality sets $U$. If the law has at least three support points one may use all $U$. Equilibrium is unique almost surely. For $p=d/(d-1)$ and positive $c,C,t_0$ depending only on the law, $d,D$, one has
+\begin{equation}\label{eq:mag}
+ e^{-C(\log t)^p}\sum_U|z_U|^2\ \le C_z(t)\le\
+ e^{-c(\log t)^p}\sum_U|z_U|^2,\qquad t\ge t_0 .
+\end{equation}
+At zero the form is bounded above and below by positive constant multiples of the same sum.
+\end{mainthm}
+
+For example in three dimensions use magnitudes $1/100,1/80,8$ with probabilities $2/5,1/2,1/10$ and independent fair signs. Then $q\le241/2000$ by $1-e^{-u}\le u$ on the weak bonds. Taking $\delta=1/48$ and $H_*=8$ gives $\kappa=185/12$. All bonds are present and frustration is allowed. Positive signs throughout give a connected ferromagnet. These are model assumptions, with no identification of a particular crystal.
+
+For any nonzero probe write $S_z(t)=C_z(t)/C_z(0)$. Taking logarithms gives
+\begin{equation}\label{eq:exponents}
+ \lim_{t\to\infty}\frac{-\log S_z(t)}t=0,\qquad
+ \lim_{t\to\infty}\frac{\log[-\log S_z(t)]}{\log\log t}=\frac d{d-1}.
+\end{equation}
+Thus the powers are $2$ in a plane and $3/2$ for the disorder-averaged correlation in three dimensions. The estimates do not prove \eqref{eq:exponents} for a chosen site in a typical fixed environment. Both powers apply also to every wave vector. Indeed, use $z_{\{j\}}=e^{ik\cdot j}/\sqrt{|\Lambda|}$ in growing cubes. At fixed $t$, summability proved in Appendix~\ref{app:mag} and counting pairs give the limit
+\[
+ \sum_{x\in\Z^d}e^{ik\cdot x}\E_K\ip{\sigma_0}{P_t^K\sigma_x}_{\mu_K}.
+\]
+The order is volume first, time second. A bulk average can see rare regions far from a preselected site.
+
+For finite probes the averaged positive spectral law has $R=A=0$ by \eqref{eq:mag}. It reaches zero without an atom there. For computable probe data and a computable bond law on a supplied bounded interval, the finite-time readings are computable. With effective thresholds and positive lower bounds for the two bond-event probabilities as in Appendix~\ref{app:eff}, the estimates also give a computable onset bound for \eqref{eq:exponents}. Appendix~\ref{app:mag} gives the proof, including the two-cube test for even observables.
+
+\paragraph{Which mechanisms remain?}
+Large ordered regions occur at arbitrarily large sizes by independence. Their signs have vanishingly small Dirichlet energy. In contrast, a function of $m$ fixed spins has form at least $e^{-8dBm}$ times its thermal variance. Conditional on the exterior the density on those spins relative to fair product lies between $e^{-4dBm}$ and $e^{4dBm}$ by counting incident bonds. Use the lower comparison in each conditional variance by minimizing squared error over functions independent of the updated spin. Sum and use product variance tensorization, then the upper comparison for the marginal variance.
+
+Unbounded spatial support survives. Detailed balance excludes directed relaxation, and independent clocks and fresh heat-bath draws exclude an extra source of correlated bath histories. Although one spin alone cannot describe the quenched couplings, their joint law here controls the probability of a whole region. The two-sided estimates remove the uncertainty about low-rate weight needed for \eqref{eq:exponents}. They leave the leading constant and the inventory of other lines open.
